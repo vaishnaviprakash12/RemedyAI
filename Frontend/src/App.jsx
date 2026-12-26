@@ -4,12 +4,22 @@ import "./App.css";
 const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const SAMPLE_INCIDENTS = [
-  { label: "Oracle ORA-12541", text: "My Oracle database connection is failing" },
-  { label: "Linux Disk Full", text: "My Linux server says No space left on device" },
-  { label: "HTTP 500 Tomcat", text: "My Tomcat application is returning HTTP 500 error" },
-  { label: "DNS Failure", text: "Temporary failure in name resolution DNS error" },
-  { label: "Java OOM Error", text: "Java application crashing with OutOfMemoryError heap space" },
+  { icon: "🗄️", label: "Oracle ORA-12541", text: "My Oracle database connection is failing" },
+  { icon: "💾", label: "Linux Disk Full", text: "My Linux server says No space left on device" },
+  { icon: "🌐", label: "HTTP 500 Tomcat", text: "My Tomcat application is returning HTTP 500 error" },
+  { icon: "🔍", label: "DNS Failure", text: "Temporary failure in name resolution DNS error" },
+  { icon: "☕", label: "Java OOM Error", text: "Java application crashing with OutOfMemoryError heap space" },
 ];
+
+{SAMPLE_INCIDENTS.map((item) => (
+  <button
+    key={item.label}
+    className="chip"
+    onClick={() => setQuestion(item.text)}
+  >
+    <span>{item.icon}</span> {item.label}
+  </button>
+))}
 
 function escapeHtml(str) {
   return str
@@ -146,10 +156,10 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
-            <div className="logo">IQ</div>
+            <div className="logo">R</div>
             <div>
-              <div className="brand-title">IncidentIQ</div>
-              <div className="brand-sub">RAG &amp; LangGraph Troubleshooting Copilot</div>
+              <div className="brand-title">RemedyAI</div>
+              <div className="brand-sub">AI-Powered Incident Troubleshooting Copilot</div>
             </div>
           </div>
           <div className={`status-pill ${apiStatus}`}>
@@ -168,12 +178,18 @@ export default function App() {
       <main className="layout">
         <section>
           <div className="card composer">
-            <h1 className="hero-heading">Diagnose an incident</h1>
-            <p className="hero-desc">
-              Describe an error or outage below. IncidentIQ retrieves matching historical
-              runbooks, synthesizes a root-cause analysis, and validates the response against
-              retrieved evidence.
-            </p>
+<div className="hero-label">
+  <span>✦</span> AI-POWERED INCIDENT INTELLIGENCE
+</div>
+
+<h1 className="hero-heading">
+  Resolve incidents faster with <span>RemedyAI.</span>
+</h1>
+
+<p className="hero-desc">
+  Analyze technical issues, uncover probable root causes, and get
+  evidence-backed troubleshooting recommendations in seconds.
+</p>
 
             <textarea
               value={question}
@@ -265,7 +281,7 @@ export default function App() {
 
         <aside className="sidebar">
           <div className="card side-card">
-            <h2 className="side-title">LangGraph Pipeline</h2>
+          <h2 className="side-title">AI Investigation Pipeline</h2>
             <div className="flow">
               <div className="flow-step">
                 <span className="step-num">1</span>Retrieve from ChromaDB
@@ -280,7 +296,7 @@ export default function App() {
           </div>
 
           <div className="card side-card">
-            <h2 className="side-title">Recent Queries</h2>
+            <h2 className="side-title">Recent Investigations</h2>
             <div className="history-list">
               {history.length === 0 ? (
                 <p className="empty-history">Your analyzed incidents will appear here.</p>
@@ -299,6 +315,11 @@ export default function App() {
           </div>
         </aside>
       </main>
+        <footer className="app-footer">
+        <span>© 2026 RemedyAI</span>
+        <span>Powered by Gemini & LangGraph</span>
+      </footer>
     </div>
+    
   );
 }

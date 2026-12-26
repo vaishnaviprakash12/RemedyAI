@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from app.workflow.graph import run_incident_graph
 
 app = FastAPI(
-    title="IncidentIQ API",
+    title="Remedy API",
     description="AI-powered incident troubleshooting copilot",
     version="1.0.0"
 )
@@ -35,7 +35,7 @@ class IncidentResponse(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "IncidentIQ API is running!"}
+    return {"message": "RemedyAI API is running!"}
 
 
 @app.get("/health")

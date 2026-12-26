@@ -1,6 +1,6 @@
-# IncidentIQ — AI Incident Management & Troubleshooting Copilot
+# RemedyAI — AI Incident Management & Troubleshooting Copilot
 
-**IncidentIQ** is a full-stack AI troubleshooting assistant built with **RAG (Retrieval-Augmented Generation)** and **LangGraph**. Engineers can describe a technical incident in a clean **React + Vite** web interface, and the backend retrieves matching historical runbooks, generates a root-cause analysis with step-by-step remediation instructions, validates the response against retrieved evidence, and cites the exact source files used.
+**RemedyAI** is a full-stack AI troubleshooting assistant built with **RAG (Retrieval-Augmented Generation)** and **LangGraph**. Engineers can describe a technical incident in a clean **React + Vite** web interface, and the backend retrieves matching historical runbooks, generates a root-cause analysis with step-by-step remediation instructions, validates the response against retrieved evidence, and cites the exact source files used.
 
 ---
 
@@ -27,7 +27,7 @@ The project uses a decoupled **FastAPI backend** and a **React + Vite frontend**
 ## Project Structure
 
 ```text
-IncidentIQ/
+RemedyAI/
 ├── Backend/
 │   ├── app/
 │   │   ├── ingestion/       # Document loading & chunking
